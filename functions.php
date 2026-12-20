@@ -891,6 +891,22 @@ function wpad_register_block_styles() {
 	);
 }
 
+
+/**
+ * Create Caption Editor role.
+ */
+function wpad_add_caption_editor() {
+	$exists = get_role( 'caption_editor' );
+	if ( ! $exists ) {
+		$editor                = get_role( 'editor' );
+		$caps                  = $editor->capabilities;
+		$caps['edit_captions'] = 1;
+
+		add_role( 'caption_editor', 'Caption Editor', $caps );
+	}
+}
+add_action( 'admin_init', 'wpad_add_caption_editor' );
+
 /**
  * Create Form Editor role.
  */
