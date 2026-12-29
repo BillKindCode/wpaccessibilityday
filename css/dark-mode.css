@@ -285,6 +285,7 @@ select:focus {
 
 .able-transcript {
 	background: var(--bg);
+	color: var(--fg);
 }
 
 .able-transcript .able-highlight {
